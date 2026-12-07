@@ -12,6 +12,6 @@ def get_db():
 @app.route("/user")
 def user():
     name = request.args.get("name", "")
-    query = f"SELECT name FROM users WHERE name = '{name}'"
-    rows = get_db().execute(query).fetchall()
+    query = "SELECT name FROM users WHERE name = ?"
+    rows = get_db().execute(query, (name,)).fetchall()
     return {"users": rows}
